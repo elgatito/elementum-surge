@@ -66,6 +66,9 @@ Elementum can upload the _/debug/bundle_ or _/debug/all_ log to a pastebin servi
     ![Elementum settings, Advanced tab](/screenshots/log3.png)
 - Elementum shows the URL of the uploaded log. Add it to your issue.
 
+Or in the Web UI: open _Settings → Support_ and press _Upload the log_. It works without Kodi too: the log then has
+Elementum's own log file, if Elementum runs with `-logPath`.
+
 ### The manual way
 
 It takes a few more steps, at least the first time. Follow [Kodi's guide](https://kodi.wiki/view/Log_file/Easy):
