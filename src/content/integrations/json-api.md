@@ -1,11 +1,11 @@
 +++
 title = "JSON API"
 description = "Browse, search, play and manage Elementum from your own app or script"
-weight = 1
+weight = 4
 +++
 
-The JSON API is how apps talk to Elementum: the [TV app]({{% relref "tv-app.md" %}}) for Samsung and LG TVs uses it, and so can your scripts and tools.
-It is part of Elementum 0.1.120 and later, on the same port as everything else (`65220` by default).
+The JSON API is how apps talk to Elementum: the [TV app]({{% relref "tv-app.md" %}}) for Samsung and LG TVs and the [Web UI]({{% relref "web-ui.md" %}}) use it, and so can your scripts and tools.
+It is part of Elementum 0.1.120 and later (newer versions add calls, see the contract of yours), on the same port as everything else (`65220` by default).
 
 - **Base URL:** `http://<elementum address>:65220/api`
 - **Contract:** `/api/openapi.yaml` (OpenAPI 3). Every request and response is described there, with examples.
@@ -20,7 +20,7 @@ There is one contract, without versions in the URL. Clients are updated together
   `GET /api/system/info` says whether one is needed (`auth_required`) and works as a "test connection" call.
 - **Errors:** every error has the same body, `{"error": {"code": "...", "message": "..."}}`.
   Branch on `code`; `message` is for people. Codes: `bad_request`, `unauthorized`, `forbidden`, `not_found`,
-  `tracker_not_authorized`, `tracker_unsupported`, `already_in_library`, `providers_unavailable`, `playback_failed`,
+  `tracker_not_authorized`, `tracker_unsupported`, `already_in_library`, `declined`, `providers_unavailable`, `playback_failed`,
   `ui_request_expired`, `not_implemented`, `internal_error`.
 - **Pages:** lists take `page` (from 1) and `limit` (1 to 100, Elementum's "results per page" by default),
   and answer `{"items": [...], "page", "limit", "total_pages", "total_results"}`.
@@ -40,13 +40,15 @@ curl -u user:secret http://192.168.1.10:65220/api/system/info
 
 | Group | Paths |
 |---|---|
-| System | `GET /system/info`: version, login, language, linked tracker, whether Kodi is connected, where settings come from. |
-| Movies and shows | `/movies/lists/{list}` (`popular`, `trending`, `top_rated`, `now_playing`, `upcoming`, `by_genre`), `/movies/genres`, `/movies/{tmdb_id}`, the same under `/shows` (`on_the_air` instead of `now_playing`/`upcoming`), `/shows/{tmdb_id}/seasons/{season}`, `/search?query=&type=movie\|show`, `/people/{tmdb_id}`, `/people/{tmdb_id}/credits`. |
+| System | `GET /system/info`: version, login, language, linked tracker, whether Kodi is connected, where settings come from. `PUT /system/language`: the language of all connected apps. `/system/changelog`. |
+| Settings | `GET` and `PUT /settings`: Elementum's settings; passwords and keys are never returned. `POST /settings/action` runs a settings button. |
+| Movies and shows | `/movies/lists/{list}` (`popular`, `trending`, `top_rated`, `now_playing`, `upcoming`, `by_genre` and more), `/movies/genres`, `/movies/{tmdb_id}`, the same under `/shows` (`on_the_air` instead of `now_playing`/`upcoming`), `/shows/{tmdb_id}/seasons/{season}`, `/search?query=&type=movie\|show`, `/search/{movies\|shows}/advanced`, `/search/filters`, `/people`, `/people/{tmdb_id}`, `/people/{tmdb_id}/credits`. |
 | Torrent search | `/movies/{tmdb_id}/streams`, `/shows/{tmdb_id}/seasons/{season}/episodes/{episode}/streams`. |
 | Playback | `POST /playback`, `GET` and `DELETE /playback/{id}`, `POST /playback/{id}/progress`, `/stream/{id}/{file_index}`. |
-| Library and watched | `/library/movies`, `/library/shows`, `POST` and `DELETE /library/{movies\|shows}/{tmdb_id}`, `POST` and `DELETE /watched/{movie\|show\|season\|episode}`. |
-| Trackers | `/trakt/{media}/lists/{list}` (public Trakt charts), `/tracker/{media}/watchlist`, `/tracker/{media}/collection`, `/tracker/shows/progress`, `/tracker/lists`, `/tracker/lists/{list_id}/items`, `POST /tracker/authorize`. |
-| Torrents | `/torrents`, `POST /torrents/{info_hash}/pause` and `/resume`, `DELETE /torrents/{info_hash}?delete_files=`. |
+| Library and watched | `/library/movies`, `/library/shows` (with filters and sorting), `/library/{movies\|shows}/filters`, `POST` and `DELETE /library/{movies\|shows}/{tmdb_id}`, `POST` and `DELETE /watched/{movie\|show\|season\|episode}`. |
+| Trackers | `/trakt/{media}/lists/{list}` (public Trakt charts), `/trakt/{media}/calendars/{calendar}`, `/tracker/{media}/watchlist` and `/collection`, `POST` and `DELETE` on them with `/{tmdb_id}`, `/tracker/shows/progress`, `/tracker/lists`, `/tracker/lists/{list_id}/items`, `POST /tracker/authorize`. |
+| Torrents | `/torrents`, `POST /torrents/pause` and `/resume` (all), `POST /torrents/{info_hash}/pause`, `/resume` and `/recheck`, `/torrents/{info_hash}/files`, `PUT /torrents/{info_hash}/files/{index}`, `PUT /torrents/{info_hash}/item` (what it is for), `DELETE /torrents/{info_hash}?delete_files=`. |
+| TV channels | `/iptv/sources` (playlists and guides), `/iptv/groups`, `/iptv/channels`. |
 | Built-in search | `/providers`, `PUT /providers/{id}`, `/providers/options`, `PUT /providers/options/{id}`, `POST /providers/cookie-sync/login`, `/providers/cookie-sync/gists`. See [Built-in search]({{% relref "/burst/builtin.md#settings-over-the-api" %}}). |
 | Dialogs | `/ui/events` and `POST /ui/requests/{id}`: Elementum's notifications and questions, see [below](#notifications-and-questions). |
 
@@ -80,6 +82,9 @@ One session is active at a time; starting another one stops the previous one.
 
    `tmdb_id` is the movie's or the **show's** id. The `uri` must be one Elementum found (from the streams above), a magnet,
    or a `.torrent` Elementum saved; other links are refused. The answer is the session, with its `id`.
+
+   Without `uri`, Elementum offers a torrent it already has for the item, and answers `204` when there is none or the user declines: search then.
+   Add the `client_id` you use for [questions](#notifications-and-questions), so that Elementum can ask there, also about resuming and keeping the files. Allow 2 minutes for the answers.
 2. **Poll** `GET /api/playback/{id}` about once a second. Its `state` goes through:
 
    | State | Meaning |

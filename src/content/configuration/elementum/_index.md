@@ -18,6 +18,9 @@ Elementum consists of two parts:
    Since 0.1.120 the add-on also writes them to a settings file and starts the binary with it; older versions let the binary read them from Kodi.
 2. **From a settings file**, when you run the binary yourself with `-configPath`. See [Settings file]({{%relref "command-line.md#settings-file"%}}).
 
+The [Web UI]({{% relref "/integrations/web-ui.md#settings" %}}) and the [TV app]({{% relref "/integrations/tv-app.md" %}}) change these settings too, in _Settings → Elementum settings_.
+They save them where Elementum reads them: in Kodi or in the file.
+
 Command-line flags are not settings: they control where Elementum listens, which paths it uses, its login, and how it finds Kodi.
 Everything else (storage, BitTorrent, library, tracking, providers, ...) is a setting.
 The built-in search keeps its own settings, see [Built-in search]({{% relref "/burst/builtin.md" %}}).

@@ -5,12 +5,14 @@ weight = 1
 +++
 
 Since 0.1.120 Elementum can search torrent sites itself, with the providers of Burst, without Kodi and without the Burst add-on.
-It is what Elementum uses when it runs on its own or for the [TV app]({{% relref "/integrations/tv-app.md" %}}), and in Kodi when you choose it in
-_Elementum → Configure → Providers → Search torrents with_ (see [Which search is used]({{% relref "_index.md#which-search-is-used" %}})).
+Since 0.1.122 it is the default everywhere, also in Kodi. Change it in _Elementum → Configure → Providers → Search torrents with_ (see [Which search is used]({{% relref "_index.md#which-search-is-used" %}})).
 
-## Settings in Kodi
+## Settings
 
-Open Elementum's main menu and choose **Built-in search settings**. Every line shows its current state under it:
+- In Kodi, open Elementum's main menu and choose **Built-in search settings**.
+- In the [Web UI]({{% relref "/integrations/web-ui.md" %}}) and the [TV app]({{% relref "/integrations/tv-app.md" %}}), open _Settings → Built-in search settings_.
+
+They are the same settings. In Kodi every line shows its current state under it:
 
 | Entry | What it does |
 |---|---|
@@ -23,7 +25,7 @@ Open Elementum's main menu and choose **Built-in search settings**. Every line s
 
 ### Coming from Burst
 
-On the first search from Kodi, or when you open the settings, Elementum offers to import the settings of the Burst add-on:
+On the first search, or when you open the settings, Elementum offers to import the settings of the Burst add-on:
 enabled providers, logins, mirrors, filters and cookie sync. It asks once. You can import again any time from the menu:
 what Burst has replaces the same settings, everything else you set in Elementum stays.
 

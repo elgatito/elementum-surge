@@ -10,7 +10,7 @@ description = "Elementum, the torrent streaming application for Kodi, servers an
 
 Elementum finds movies and TV shows on torrent sites with its own [built-in search](burst/builtin/) or the [Burst](burst/) add-on,
 starts playing while the torrent downloads, keeps a virtual library in Kodi and syncs your watch history with Trakt, Simkl, MDBList or Scrob.
-It runs as a Kodi add-on, or on its own on a server or in Docker, and other apps — like the [TV app](integrations/tv-app/) for Samsung and LG TVs — use it through its [JSON API](integrations/json-api/).
+It runs as a Kodi add-on, or on its own on a server or in Docker. Use it in Kodi, in a browser with its [Web UI](integrations/web-ui/), on Samsung and LG TVs with the [TV app](integrations/tv-app/), or from your own app through its [JSON API](integrations/json-api/).
 Latest releases: Elementum **{{< version "plugin.video.elementum" >}}** · Burst **{{< version "script.elementum.burst" >}}** · Context **{{< version "context.elementum" >}}**.
 
 {{< cards >}}
@@ -23,14 +23,20 @@ Every add-on setting, and running the daemon on a server.
 {{% card title="Torrent search" icon="magnifying-glass" href="burst/" %}}
 Built-in search and Burst: providers, private trackers, your own definitions.
 {{% /card %}}
+{{% card title="Web UI" icon="display" href="integrations/web-ui/" %}}
+Browse, play, manage torrents and settings in a browser.
+{{% /card %}}
+{{% card title="TV app" icon="tv" href="integrations/tv-app/" %}}
+Install Elementum on a Samsung or LG TV.
+{{% /card %}}
 {{% card title="Use from outside" icon="plug" href="integrations/" %}}
-JSON API, Web UI, Docker and servers.
+Docker and servers, the JSON API and Jellyfin.
 {{% /card %}}
 {{% card title="Context" icon="list" href="context/" %}}
 Play any movie or episode in Kodi with Elementum.
 {{% /card %}}
 {{% card title="Get help" icon="life-ring" href="help/" %}}
-FAQ, log files and reporting problems.
+FAQ, sending a log and reporting a problem.
 {{% /card %}}
 {{% card title="What's new" icon="bullhorn" href="release-notes/elementum/" %}}
 Changes in every release of Elementum.
@@ -41,8 +47,8 @@ Changes in every release of Elementum.
 
 1. In Kodi, open _Settings → Services → Control_ and enable both **Application control** options (remote control).
 2. Download the **ElementumOrg repository** zip from [Downloads](getting-started/platforms-page/) and install it with _Add-ons → Install from zip file_.
-3. Open _Add-ons → Install from repository → ElementumOrg repository_ and install **Elementum**. It installs **Elementum Burst** for searching,
-   or search with Elementum's own [built-in search](burst/builtin/).
+3. Open _Add-ons → Install from repository → ElementumOrg repository_ and install **Elementum**.
+4. Open Elementum and play something: it searches with its own [built-in search](burst/builtin/).
 
 More details and screenshots are in [Installation](getting-started/installation/).
 

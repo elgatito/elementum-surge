@@ -31,7 +31,7 @@ When `-configPath` is empty, the `ELEMENTUM_CONFIG_PATH` environment variable is
   starts the binary with `-configPath` pointing at it, and rewrites the file whenever you change a setting.
   `GET /api/system/info` says `"settings_source": "file"` then.
 - **On your own**, point `-configPath` at a file that does not exist yet: Elementum creates it with default settings
-  (taken from the add-on's `settings.xml` when `-addonPath` is set) and logs a warning. Then edit it.
+  (taken from the add-on's `settings.xml` when `-addonPath` is set) and logs a warning. Then change it in the [Web UI]({{% relref "/integrations/web-ui.md#settings" %}}), or edit it.
 - Elementum checks the file every 2 seconds. A valid change is applied at once; a broken file is logged and the previous settings stay.
   `GET /reload` reads it at once.
 - Tokens and other values Elementum changes itself (Trakt, Simkl, MDBList, Scrob and OpenSubtitles tokens) are written back into the file (JSON only),

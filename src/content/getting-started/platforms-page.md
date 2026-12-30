@@ -23,7 +23,7 @@ The add-on itself. Version **{{< version "plugin.video.elementum" >}}**.
 
 ## Burst {#burst-downloads}
 
-Torrent search add-on, required to find anything. Version **{{< version "script.elementum.burst" >}}**.
+Optional torrent search add-on: Elementum has its own [built-in search]({{% relref "/burst/builtin.md" %}}). Version **{{< version "script.elementum.burst" >}}**.
 
 {{< platforms "script.elementum.burst" >}}
 
@@ -38,6 +38,11 @@ Optional context menu add-on, see [Context add-on]({{% relref "/context/_index.m
 Optional search provider that uses your own [Jackett](https://github.com/Jackett/Jackett) server, an alternative to Burst. Maintained by [vasilky3](https://github.com/vasilky3/script.elementum.jackett). Version **{{< version "script.elementum.jackett" >}}**.
 
 {{< platforms "script.elementum.jackett" >}}
+
+## TV app {#tv-app-downloads}
+
+Elementum for Samsung (`.wgt`) and LG (`.ipk`) TVs. It is not a Kodi add-on: get it from [GitHub Releases](https://github.com/ElementumOrg/elementum-tv/releases/latest)
+and follow [TV app → Install]({{% relref "/integrations/tv-app.md#install" %}}).
 
 ## LT2http {#lt2http-downloads}
 

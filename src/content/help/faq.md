@@ -8,6 +8,7 @@ aliases = ["/getting-started/faq/"]
 ### Searches find nothing
 
 * Check which search Elementum uses: _Elementum → Configure → Providers → Search torrents with_ ([details]({{% relref "/burst/_index.md#which-search-is-used" %}})).
+* Since 0.1.122 that is the built-in search by default, also if you used Burst before. Import Burst's settings, or choose _Provider add-ons_ to keep using it.
 * With the built-in search, open _Built-in search settings_ in Elementum's main menu: the first two lines show the providers in use.
   Private providers marked _no login yet_ are not searched.
 * Results are filtered as in Burst: names without a resolution or release type are dropped, and so are CAM and TeleSync releases.
@@ -16,8 +17,21 @@ aliases = ["/getting-started/faq/"]
 
 ### Can Elementum run without Kodi?
 
-Yes, since 0.1.120: on a server, in Docker, or for the TV app and other apps. See [Ways to run Elementum]({{% relref "/getting-started/ways-to-run.md" %}})
+Yes, since 0.1.120: on a server, in Docker, or for the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the TV app and other apps. See [Ways to run Elementum]({{% relref "/getting-started/ways-to-run.md" %}})
 and [Use Elementum from outside]({{% relref "/integrations/_index.md" %}}).
+
+### How do I open the Web UI?
+
+Open `http://<elementum address>:65220/web/` in a browser. _Elementum → Status_ in Kodi shows the address. See [Web UI]({{% relref "/integrations/web-ui.md" %}}).
+
+### How do I send a log?
+
+Set _Log level_ to _Debug_ in Elementum's settings, repeat the problem, then press _Upload the log_ in the Web UI (_Settings → Support_) or one of the upload buttons
+in Kodi (_Elementum → Configure → Advanced_). Add the link you get to your issue. See [Making a log file]({{% relref "log.md" %}}).
+
+### Can I use Elementum with Jellyfin?
+
+Yes, since 0.1.121 Elementum's library can be shown in Jellyfin and played from there. See [Jellyfin]({{% relref "/integrations/jellyfin.md" %}}).
 
 ### Can I watch on my TV without Kodi?
 

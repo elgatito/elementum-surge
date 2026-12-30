@@ -9,10 +9,10 @@ aliases = ["/contribute/request-feature/"]
 
 Open an issue in the repository of the part you'd like to improve:
 
-- Elementum add-on: [plugin.video.elementum](https://github.com/elgatito/plugin.video.elementum/issues)
+- Elementum, its Web UI and JSON API: [plugin.video.elementum](https://github.com/elgatito/plugin.video.elementum/issues)
 - Burst: [script.elementum.burst](https://github.com/elgatito/script.elementum.burst/issues)
 - Context add-on: [context.elementum](https://github.com/elgatito/context.elementum/issues)
-- Elementum daemon (the binary part of the add-on): [elementum](https://github.com/elgatito/elementum/issues)
+- TV app for Samsung and LG: [elementum-tv](https://github.com/ElementumOrg/elementum-tv/issues)
 - This website: [elementum-surge](https://github.com/elgatito/elementum-surge/issues)
 
 ## Writing a request

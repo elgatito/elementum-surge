@@ -1,7 +1,7 @@
 +++
 title = "Docker and servers"
 description = "Run Elementum in Docker, as a Linux daemon or a Windows service, for Kodi or on its own"
-weight = 2
+weight = 3
 +++
 
 Elementum does not need to run on the Kodi device. It can run on a NAS, a server or in Docker, and serve Kodi
@@ -20,7 +20,7 @@ docker compose build
 docker compose up -d
 ```
 
-`ELEMENTUM_VERSION` in `.env` is the release that is built. The JSON API and the built-in search need **0.1.120** or later.
+`ELEMENTUM_VERSION` in `.env` is the release that is built. The JSON API and the built-in search need **0.1.120** or later, the [Web UI]({{% relref "web-ui.md" %}}) **0.1.123**.
 
 ### As a server for Kodi
 
@@ -33,7 +33,7 @@ This is what the repository sets up: Kodi runs the add-on in client mode, and El
 
 ### On its own, without Kodi
 
-To serve only apps (for example the [TV app]({{% relref "tv-app.md" %}})), let Elementum keep its settings in a file instead of asking a Kodi.
+To use it only with the [Web UI]({{% relref "web-ui.md" %}}), the [TV app]({{% relref "tv-app.md" %}}) or other apps, let Elementum keep its settings in a file instead of asking a Kodi.
 In `docker-compose.yml`, replace `-remoteHost` with a settings file in the data volume:
 
 ```yaml
@@ -43,7 +43,8 @@ In `docker-compose.yml`, replace `-remoteHost` with a settings file in the data 
       - -localPassword=${ELEMENTUM_PASSWORD}
 ```
 
-On the first start Elementum creates the file with default settings; edit it and Elementum applies the change within a few seconds.
+Set `ELEMENTUM_LOGIN` and `ELEMENTUM_PASSWORD` in `.env`. On the first start Elementum creates the file with default settings.
+Change them in the Web UI, `http://<docker host>:65220/web/`, in _Settings → Elementum settings_, or edit the file: Elementum applies a change within a few seconds.
 See [Settings file]({{% relref "/configuration/elementum/command-line.md#settings-file" %}}).
 Torrent search then uses the [built-in search]({{% relref "/burst/builtin.md" %}}), whose settings are in the same volume, under `elementum_addon_data/providers/`.
 
@@ -63,7 +64,7 @@ substitution of the Kodi path for the server path, `LIBRARY_SUBSTITUTION1=C:\Kod
 
 ### Troubleshooting
 
-- The log is `elementum.log` in the `ELEMENTUM_DATA` volume.
+- The log is `elementum.log` in the `ELEMENTUM_DATA` volume. The Web UI can [upload it]({{% relref "/help/log.md#upload-it-from-the-web-ui" %}}) for a bug report.
 - `docker compose exec elementum bash` opens a shell in the running container; `nc -vz <kodi address> 65221` checks that it reaches Kodi.
 
 ## Linux daemon and Windows service
@@ -91,6 +92,6 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
-`-addonPath` points at the unpacked add-on zip: Elementum takes its translations, default settings and the Web UI from there.
+`-addonPath` points at the unpacked add-on zip: Elementum takes its translations, default settings and images from there. The Web UI is in the binary itself.
 On Windows, a service manager such as NSSM can run `elementum.exe` with the same options.
 All options are listed in [Command-line options]({{% relref "/configuration/elementum/command-line.md" %}}).

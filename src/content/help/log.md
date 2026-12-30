@@ -1,29 +1,48 @@
 +++
 title = "Making a log file"
-description = "Collect a log file for a bug report"
+description = "Collect a log file for a bug report, step by step"
 weight = 2
 aliases = ["/contribute/log/"]
 +++
 
-## About
+A log shows what Elementum did when the problem happened. Without it, most problems can't be found.
 
-Kodi writes its log to the _kodi.log_ file in its temporary directory.
-The location of that directory depends on the platform, and can differ even on the same platform.
-See [where to find it](https://kodi.wiki/view/Log_file/Advanced#Location).
+**In short:**
 
-Elementum also has a log of its own, _elementum.log_, with or without Kodi:
+1. Set _Log level_ to _Debug_ in Elementum's settings.
+2. Repeat the problem.
+3. Upload the log right away, with a button in Elementum. You get a link.
+4. Add the link to your [issue]({{% relref "report-issue.md" %}}).
 
-- In Kodi it is in the _elementum_logs_ folder of Kodi's temporary directory.
-- Standalone and in Docker it is in the _logs_ folder next to Elementum's database (`-profilePath`, or the folder of the settings file).
-- _Log files path_ in the _Logging_ section of Elementum's _Advanced_ settings chooses another folder. The `-logPath` option sets the
-  whole path of the file, and then nothing goes to the console or to Kodi's log.
+## Which log
 
-When the file reaches 10 MB, Elementum starts a new one and keeps the two before it.
+There are two logs. Elementum can upload both:
 
-## Preparation
+| Log | What is in it | Send it when |
+|---|---|---|
+| **Kodi's**, _kodi.log_ | Kodi, all its add-ons, and Elementum when it runs as a Kodi add-on. | You use Elementum **in Kodi**. It is the most complete one. Always send it when Kodi crashes or freezes, or when the problem is in Burst. |
+| **Elementum's own**, _elementum.log_ | Only Elementum. | You use Elementum **without Kodi**: on a server, in Docker, with the Web UI or the TV app. |
 
-By default, the log contains only errors and a few notable events. To find the cause of an issue, we need the full log,
-so enable debug logging in Kodi and in Elementum:
+If Elementum runs on one machine and Kodi on another (client mode), send both.
+
+> [!NOTE]
+> Elementum writes its own log in every setup, and lets you choose the log to upload, since **0.1.125**.
+> Older versions have it only with the `-logPath` option (the Docker image sets it), and upload it together with Kodi's.
+
+## 1. Turn on debug logging
+
+### In Elementum
+
+Always do this. The change works at once, without a restart.
+
+- **In Kodi:** _Elementum → Configure → Advanced_, section _Logging_: set _Log level_ to _Debug_.
+    ![Log level and upload buttons in Elementum's settings](/screenshots/log7.png)
+- **In the [Web UI]({{% relref "/integrations/web-ui.md" %}}) or the [TV app]({{% relref "/integrations/tv-app.md" %}}):** _Settings → Elementum settings → Advanced_, the same setting.
+- **In a [settings file]({{% relref "/configuration/elementum/command-line.md#settings-file" %}}):** `"log_level": 3`.
+
+### In Kodi
+
+Do this too when you send Kodi's log:
 
 - Open Kodi _System_ settings.
     ![Kodi System settings](/screenshots/log4.png)
@@ -31,57 +50,106 @@ so enable debug logging in Kodi and in Elementum:
     ![Expert settings level](/screenshots/log6.png)
 - Enable debug logging.
     ![Enable debug logging](/screenshots/log5.png)
-- That's it for Kodi! Debug logging also shows CPU usage and other information on screen.
-  To hide it, create an _advancedsettings.xml_ file in [Kodi's userdata folder](https://kodi.wiki/view/Userdata) with this content:
-  ```xml
-  <?xml version="1.0" ?>
-  <advancedsettings>
-      <loglevel>2</loglevel>
-      <debug>
-          <extralogging>true</extralogging>
-          <showloginfo>false</showloginfo>
-      </debug>
-  </advancedsettings>
-  ```
-  It enables debug logging and hides the on-screen information.
-- In Elementum: open the add-on settings, go to the _Advanced_ tab and set _Log level_ to _Debug_.
-    ![Enable debug logging in Elementum](/screenshots/log7.png)
 
-Kodi now writes everything to the log file.
+Kodi then shows CPU usage and other information on screen. To hide it, create an _advancedsettings.xml_ file in
+[Kodi's userdata folder](https://kodi.wiki/view/Userdata) with this content, and restart Kodi:
+
+```xml
+<?xml version="1.0" ?>
+<advancedsettings>
+    <loglevel>2</loglevel>
+    <debug>
+        <extralogging>true</extralogging>
+        <showloginfo>false</showloginfo>
+    </debug>
+</advancedsettings>
+```
+
+## 2. Repeat the problem
+
+Do what caused the problem, and note the time. Then get the log **right away**:
+
+- Only the end of a long log is uploaded. Before 0.1.125 the upload of a long log could fail instead.
+- Kodi starts a new log each time it starts. If Kodi crashed or you restarted it, the log you need is _kodi.old.log_, next to _kodi.log_:
+  no button uploads it, so [take the file](#take-the-file-yourself).
+- If Elementum itself crashed, start it again: since 0.1.125 the reason is added to _elementum.log_ at the next start.
+
+## 3. Get the log
+
+### Upload it from the Web UI
+
+The easiest way, on any computer or phone in your network, with or without Kodi (since 0.1.124):
+
+1. Open `http://<elementum address>:65220/web/` (see [how to find the address]({{% relref "/integrations/web-ui.md#open-it" %}})) and choose _Settings_.
+2. Under _Support_, next to _Upload the log_, press _Elementum_ or _Kodi_. _Kodi_ is there only when a Kodi is connected.
+   Elementum 0.1.124 has one button for both.
+3. Copy the link that appears.
+
+![Support in the Web UI's settings](/screenshots/webui-settings.png)
+
+### Upload it from Kodi
+
+In _Elementum → Configure → Advanced_, section _Logging_:
+
+| Button | What it uploads |
+|---|---|
+| **Upload /debug/bundle (with kodi.log) to pastebin** | Kodi's log and debug information. **Usually the one we need.** |
+| **Upload /debug/elementum (with elementum.log) to pastebin** | Elementum's own log and debug information. Since 0.1.125. |
+| **Upload /debug/all (no kodi.log) to pastebin** | Only debug information, **no log**. Send it only when asked. |
+
+Elementum shows the link when it is done.
+
+### Upload it from the TV app
+
+With Elementum 0.1.125 and a TV app **newer than 0.5.0**: _Settings → Upload the log_, then _Elementum_ or _Kodi_. The link is shown on the TV.
+With an older app, open the Web UI on a phone or a computer: it is the same Elementum and the same log.
+
+### Take the file yourself
+
+Do this when Elementum does not start, the upload fails, or Kodi crashed:
+
+- **Kodi's log:** [find _kodi.log_](https://kodi.wiki/view/Log_file/Advanced#Location) (and _kodi.old.log_),
+  or install Kodi's own [log uploader add-on](https://kodi.wiki/view/Log_file/Easy) and run it.
+- **Elementum's log:** _elementum.log_, see [where it is](#where-elementums-log-is).
+- **From a browser**, while Elementum runs: open `http://<elementum address>:65220/debug/bundle` or `/debug/elementum`. It downloads the complete log, not only its end.
+
+Attach the file to the issue: drag it into the text field on GitHub. Don't paste a long log as text.
+
+## Before you share it
+
+An uploaded log is **public**: anyone with the link can read it.
+
+- It can have names of torrents, file paths, network addresses, and tracker addresses, which on private trackers can include your passkey.
+- Since 0.1.125, API keys, tokens and passwords Elementum recognizes are hidden in **uploaded** logs.
+  In a file you take yourself or download from `/debug/...` they may not be. Look through it first.
+- Logs from versions before 0.1.124 can contain Elementum's own login and password. If you shared one, change the password.
+
+When you are done, set _Log level_ back to _Info_ and turn off Kodi's debug logging.
+
+## Where Elementum's log is
+
+| Elementum runs | Folder of _elementum.log_ |
+|---|---|
+| In Kodi | _elementum_logs_ in Kodi's temporary folder (`special://temp`). |
+| On its own | _logs_ in Elementum's profile (`-profilePath`, or the folder of the settings file). |
+| In [Docker]({{% relref "/integrations/servers.md#docker" %}}) | The `ELEMENTUM_DATA` volume. |
+
+_Log files path_, next to _Log level_, chooses another folder. The `-logPath` option sets the whole path of the file,
+and then nothing goes to the console or to Kodi's log.
+At 10 MB Elementum starts a new file. It keeps the last two, or five with `-logPath`.
 
 ## Debug pages
 
-Elementum has a few HTTP pages with information about torrents, the system, and timings of common operations (very useful for developers):
+The upload buttons send these pages, which you can also open in a browser at `http://<elementum address>:65220`:
 
-- _/debug/bundle_ has all the debug information and the _kodi.log_ file. It is the most complete log, and what we need to find a problem.
-  Without Kodi it has _elementum.log_ instead.
-- _/debug/elementum_ has all the debug information and only Elementum's own log, _elementum.log_.
-- _/debug/all_ has all the debug information **without** _kodi.log_: the system and the torrent engine, but not Kodi.
+| Page | What is in it |
+|---|---|
+| `/debug/bundle` | Debug information and Kodi's log. Without Kodi it has Elementum's log instead, and with `-logPath` both. |
+| `/debug/elementum` | Debug information and Elementum's own log. Since 0.1.125. |
+| `/debug/all` | Only debug information: the torrent engine, timings and the state of the process. |
 
-To find the address of these pages:
+_Elementum → Status_ in Kodi shows their addresses:
 
-- Open the Elementum add-on and choose _Status_.
-    ![Elementum Status](/screenshots/log1.png)
-- The table shows the address, which can also be opened from other devices (if Kodi runs on another device in your network).
-    ![Status output](/screenshots/log2.png)
+![Elementum Status](/screenshots/log1.png)
 
-## Two ways to get a log file
-
-### The easy way
-
-Use this if Elementum starts and you can browse it. Otherwise, see the [manual way](#the-manual-way).
-
-Elementum can upload these pages to a pastebin service, with only the end of a long log:
-
-- Open the Elementum settings, go to the _Advanced_ tab and find the _Logging_ section with the upload options.
-    ![Elementum settings, Advanced tab](/screenshots/log3.png)
-- Elementum shows the URL of the uploaded log. Add it to your issue.
-
-Or in the Web UI (_Settings → Support_) and the TV app (_Settings_): next to _Upload the log_, press _Elementum_ for its own
-log, or _Kodi_ for Kodi's, which is there when a Kodi is connected.
-
-### The manual way
-
-It takes a few more steps, at least the first time. Follow [Kodi's guide](https://kodi.wiki/view/Log_file/Easy):
-install the log uploader add-on and run it to get a link to the uploaded log.
-Or [find the log file](https://kodi.wiki/view/Log_file/Advanced#Location) yourself and attach it to the issue.
+![Status output](/screenshots/log2.png)
