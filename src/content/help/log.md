@@ -101,7 +101,7 @@ Elementum shows the link when it is done.
 
 ### Upload it from the TV app
 
-With Elementum 0.1.125 and a TV app **newer than 0.5.0**: _Settings → Upload the log_, then _Elementum_ or _Kodi_. The link is shown on the TV.
+With Elementum 0.1.125 and the TV app **0.6.0** or newer: _Settings → Upload the log_, then _Elementum_ or _Kodi_. The link is shown on the TV.
 With an older app, open the Web UI on a phone or a computer: it is the same Elementum and the same log.
 
 ### Take the file yourself

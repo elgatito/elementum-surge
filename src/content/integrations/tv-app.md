@@ -23,7 +23,7 @@ The app is a separate project, [ElementumOrg/elementum-tv](https://github.com/El
 
 ## Requirements
 
-- **Elementum 0.1.124 or newer** for the app 0.5.0, on port `65220` by default. The app warns you about an older one, where some things don't work,
+- **Elementum 0.1.124 or newer** for the app 0.6.0, on port `65220` by default. The app warns you about an older one, where some things don't work,
   and cannot connect to versions before 0.1.120.
   Elementum can run as the Kodi add-on, on a server or in [Docker]({{% relref "servers.md" %}}), as long as the TV can reach it on the local network.
 - **Kodi is optional.** Without it, Elementum uses its [built-in search]({{% relref "/burst/builtin.md" %}}), which you set up from the TV
@@ -93,7 +93,7 @@ Typing is easier in the [Web UI]({{% relref "web-ui.md" %}}): it changes the sam
 - Lists, watchlist and collection of your tracker (Trakt, Simkl, MDBList, Scrob), and Trakt's charts and calendars.
 - A stream list with quality, codec, audio, size, seeds and provider.
 - A player with seek and resume, and audio and subtitle switching.
-- [TV channels]({{% relref "web-ui.md#tv-channels" %}}) from IPTV playlists, with a TV guide.
+- [TV channels]({{% relref "web-ui.md#tv-channels" %}}) from IPTV playlists, with a TV guide. The list opens where you left it: playlist, group, sorting and the last channel.
 - Torrents: progress, speed and peers, pause, resume, remove, choice of files, checking the data, assigning to a movie or episode.
 - Elementum's own notifications and questions appear on the TV.
 - All of Elementum's settings, and those of the [built-in search]({{% relref "/burst/builtin.md" %}}) (providers, logins of private trackers, filters, cookie sync).
@@ -108,7 +108,9 @@ Adding torrents by link or file, playing in Kodi, the torrents history and clean
 | Arrows | Move the focus |
 | OK | Open or press |
 | Long-press OK | Menu of a movie, show or episode: library, watchlist and collection (movies and shows), mark watched or unwatched. All but the library need a linked tracker such as Trakt. While a TV channel plays: the list of channels. |
-| Back | Go back; at the home screen, asks to exit. Closes the player too. |
+| Back | Go back; at the home screen, asks to exit. Closes the player too. While a TV channel plays and its information is shown: hides the information first. |
+| Channel up, Channel down | In the list of TV channels: a page up or down. While a TV channel plays: the previous or next channel of the list. |
+| Right in the list of TV channels | To the scrollbar, where Up and Down turn pages. Left or OK goes back to the list. |
 | Play, Pause | Play or pause |
 | Stop | Close the player |
 | Fast forward, Rewind | Seek 60 seconds forward or back |
@@ -150,7 +152,7 @@ Update Elementum and the TV app together: a new app may need a newer Elementum.
 
 ## Reporting problems
 
-1. [Upload Elementum's log]({{% relref "/help/log.md" %}}): from the app's _Settings_ (needs a version newer than 0.5.0 and Elementum 0.1.125),
+1. [Upload Elementum's log]({{% relref "/help/log.md" %}}): from the app's _Settings_ (needs the app 0.6.0 and Elementum 0.1.125),
    or from the [Web UI]({{% relref "web-ui.md" %}}) in a browser.
 2. Open an issue in [elementum-tv](https://github.com/ElementumOrg/elementum-tv/issues/new/choose) with the link to the log, the TV model,
    and the versions of the app and of Elementum (_Settings → About_).
