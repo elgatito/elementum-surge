@@ -58,6 +58,7 @@ With no providers set up, the search finds nothing: choose them in _Settings →
 | Key | Action |
 |---|---|
 | Space | Play or pause |
+| Left, Right | Seek 10 seconds back or forward. With Elementum 0.1.126 or older only until the controls were hidden once, then they move between the buttons. |
 | Escape | Close the player |
 | Up, Down, Page Up, Page Down | While a TV channel plays: the previous or next channel |
 | Hold Enter | While a TV channel plays: the list of channels |
