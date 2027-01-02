@@ -20,3 +20,7 @@ Updates come from the **ElementumOrg repository** add-on:
 If Elementum works fine, update it as usual, or let Kodi do it automatically.
 If it doesn't start after an update, download the Elementum zip from [Downloads]({{% relref "platforms-page.md" %}}) and install it from the zip.
 There's no need to uninstall the add-on first.
+
+## In Docker
+
+Pull the new image and start it again. Your torrents, library and database stay: see [Docker]({{% relref "/integrations/servers.md#update" %}}).

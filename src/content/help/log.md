@@ -27,7 +27,7 @@ If Elementum runs on one machine and Kodi on another (client mode), send both.
 
 > [!NOTE]
 > Elementum writes its own log in every setup, and lets you choose the log to upload, since **0.1.125**.
-> Older versions have it only with the `-logPath` option (the Docker image sets it), and upload it together with Kodi's.
+> Older versions have it only with the `-logPath` option (Docker images from before January 2027 set it), and upload it together with Kodi's.
 
 ## 1. Turn on debug logging
 
@@ -132,7 +132,7 @@ When you are done, set _Log level_ back to _Info_ and turn off Kodi's debug logg
 |---|---|
 | In Kodi | _elementum_logs_ in Kodi's temporary folder (`special://temp`). |
 | On its own | _logs_ in Elementum's profile (`-profilePath`, or the folder of the settings file). |
-| In [Docker]({{% relref "/integrations/servers.md#docker" %}}) | The `ELEMENTUM_DATA` volume. |
+| In [Docker]({{% relref "/integrations/servers.md#docker" %}}) | _elementum_addon_data/logs_ in the data folder (`ELEMENTUM_DATA`). `docker compose logs` shows it too. |
 
 _Log files path_, next to _Log level_, chooses another folder. The `-logPath` option sets the whole path of the file,
 and then nothing goes to the console or to Kodi's log.
