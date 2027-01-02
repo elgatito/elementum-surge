@@ -1,7 +1,7 @@
 +++
 title = "Jellyfin"
 description = "Elementum's library in Jellyfin, with playback and watched state"
-weight = 5
+weight = 7
 +++
 
 Since 0.1.121 Elementum can keep a copy of its library for [Jellyfin](https://jellyfin.org/). Movies and shows you add to Elementum's library appear

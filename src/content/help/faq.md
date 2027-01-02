@@ -17,7 +17,7 @@ aliases = ["/getting-started/faq/"]
 
 ### Can Elementum run without Kodi?
 
-Yes, since 0.1.120: on a server, in Docker, or for the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the TV app and other apps. See [Ways to run Elementum]({{% relref "/getting-started/ways-to-run.md" %}})
+Yes, since 0.1.120: on a server, in Docker, or for the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the TV app, the Android app and other apps. See [Ways to run Elementum]({{% relref "/getting-started/ways-to-run.md" %}})
 and [Use Elementum from outside]({{% relref "/integrations/_index.md" %}}).
 
 ### How do I open the Web UI?
@@ -32,6 +32,20 @@ in Kodi (_Elementum → Configure → Advanced_). Add the link you get to your i
 ### Can I use Elementum with Jellyfin?
 
 Yes, since 0.1.121 Elementum's library can be shown in Jellyfin and played from there. See [Jellyfin]({{% relref "/integrations/jellyfin.md" %}}).
+
+### Is there an app for my phone?
+
+For Android phones and tablets, yes: the [Android app]({{% relref "/integrations/android-app.md" %}}). On an iPhone or iPad open the [Web UI]({{% relref "/integrations/web-ui.md" %}}) in the browser.
+Both talk to an Elementum running elsewhere on your network.
+
+### A film has no sound or no picture in the browser or on the TV
+
+Update Elementum to 0.1.126 or newer, and the TV app to 0.7.0: what the device cannot play, like DTS sound, is then converted while it plays.
+See [Films your device cannot play]({{% relref "/integrations/web-ui.md#films-your-device-cannot-play" %}}).
+
+### Can an AI assistant use Elementum?
+
+Yes, since 0.1.126: it can find movies and shows, and manage torrents and your library. See [AI assistants (MCP)]({{% relref "/integrations/mcp.md" %}}).
 
 ### Can I watch on my TV without Kodi?
 
@@ -59,6 +73,16 @@ With NTFS it takes a long time to create a new big file, which is why the downlo
 * [share_ratio_limit](https://www.libtorrent.org/reference-Settings.html#share_ratio_limit)
 * [seed_time_ratio_limit](https://www.libtorrent.org/reference-Settings.html#seed_time_ratio_limit)
 * [seed_time_limit](https://www.libtorrent.org/reference-Settings.html#seed_time_limit)
+
+### How to let torrents use only my VPN
+
+In _Elementum → Configure → BitTorrent_, turn off _Auto-assign network IP_ and choose the VPN's interface with _Select network interface_, for **both** _Listen interfaces_ and _Outgoing interfaces_.
+Since 0.1.125 torrents have no connection while the VPN is not there, and go on when it connects.
+
+### Can finished downloads be moved to another folder?
+
+Yes: _Elementum → Configure → General → Move finished downloads to separate folders_, with a folder for movies and one for shows.
+Since 0.1.125 files are moved as soon as they are downloaded, and the torrent keeps seeding from the new folder.
 
 ### Slow download speed
 

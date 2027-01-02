@@ -1,11 +1,11 @@
 +++
 title = "Docker and servers"
 description = "Run Elementum in Docker, as a Linux daemon or a Windows service, for Kodi or on its own"
-weight = 3
+weight = 4
 +++
 
 Elementum does not need to run on the Kodi device. It can run on a NAS, a server or in Docker, and serve Kodi
-devices, the [TV app]({{% relref "tv-app.md" %}}) and other [apps]({{% relref "json-api.md" %}}) from there.
+devices, the [TV app]({{% relref "tv-app.md" %}}), the [Android app]({{% relref "android-app.md" %}}) and other [apps]({{% relref "json-api.md" %}}) from there.
 
 ## Docker
 
@@ -20,7 +20,8 @@ docker compose build
 docker compose up -d
 ```
 
-`ELEMENTUM_VERSION` in `.env` is the release that is built. The JSON API and the built-in search need **0.1.120** or later, the [Web UI]({{% relref "web-ui.md" %}}) **0.1.123**.
+`ELEMENTUM_VERSION` in `.env` is the release that is built. The JSON API and the built-in search need **0.1.120** or later, the [Web UI]({{% relref "web-ui.md" %}}) **0.1.123**,
+and the [Android app]({{% relref "android-app.md" %}}), the [conversion of films]({{% relref "web-ui.md#films-your-device-cannot-play" %}}) and the [MCP server]({{% relref "mcp.md" %}}) **0.1.126**.
 
 ### As a server for Kodi
 
@@ -33,7 +34,7 @@ This is what the repository sets up: Kodi runs the add-on in client mode, and El
 
 ### On its own, without Kodi
 
-To use it only with the [Web UI]({{% relref "web-ui.md" %}}), the [TV app]({{% relref "tv-app.md" %}}) or other apps, let Elementum keep its settings in a file instead of asking a Kodi.
+To use it only with the [Web UI]({{% relref "web-ui.md" %}}), the [TV app]({{% relref "tv-app.md" %}}), the [Android app]({{% relref "android-app.md" %}}) or other apps, let Elementum keep its settings in a file instead of asking a Kodi.
 In `docker-compose.yml`, replace `-remoteHost` with a settings file in the data volume:
 
 ```yaml

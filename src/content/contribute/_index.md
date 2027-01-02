@@ -13,11 +13,13 @@ Elementum is a community-driven open-source project. Pull requests are welcome i
 | [elementum](https://github.com/elgatito/elementum) | The daemon (Go): torrent streaming, library, tracking services. |
 | [script.elementum.burst](https://github.com/elgatito/script.elementum.burst) | Burst search add-on and its providers, see [How to add a provider]({{% relref "/burst/create.md" %}}). |
 | [context.elementum](https://github.com/elgatito/context.elementum) | Context menu add-on. |
-| [elementum-tv](https://github.com/ElementumOrg/elementum-tv) | The [TV app]({{% relref "/integrations/tv-app.md" %}}) for Samsung and LG, and Elementum's [Web UI]({{% relref "/integrations/web-ui.md" %}}) (TypeScript). |
+| [elementum-tv](https://github.com/ElementumOrg/elementum-tv) | The [TV app]({{% relref "/integrations/tv-app.md" %}}) for Samsung and LG and Elementum's [Web UI]({{% relref "/integrations/web-ui.md" %}}) (TypeScript), and the [Android app]({{% relref "/integrations/android-app.md" %}}) (Kotlin). |
 | [elementum-docker](https://github.com/ElementumOrg/elementum-docker) | The [Docker]({{% relref "/integrations/servers.md#docker" %}}) image. |
 | [lt2http](https://github.com/ElementumOrg/lt2http) | [LT2http]({{% relref "/lt2http/_index.md" %}}) engine (C++). |
 | [service.lt2http](https://github.com/ElementumOrg/service.lt2http) | LT2http Kodi add-on (Python). |
 | [elementum-surge](https://github.com/elgatito/elementum-surge) | This website. |
+
+Elementum, its Kodi add-on, Burst and the TV and Android apps are under the GPL-3.0 license since January 2027. Code published before under the MIT license stays under it too.
 
 ## Translations
 

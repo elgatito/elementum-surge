@@ -17,9 +17,9 @@ You need a free [GitHub](https://github.com/) account.
 
 | The problem is in | Report it in |
 |---|---|
-| Elementum: playback, torrents, library, tracking (Trakt and others), settings, the Web UI, the JSON API, the built-in search | [plugin.video.elementum](https://github.com/elgatito/plugin.video.elementum/issues) |
+| Elementum: playback, torrents, library, tracking (Trakt and others), settings, the Web UI, the conversion of films, the JSON API, AI assistants (MCP), the built-in search | [plugin.video.elementum](https://github.com/elgatito/plugin.video.elementum/issues) |
 | A torrent site (provider) that finds nothing or does not log in, in Burst **or** in the built-in search | [script.elementum.burst](https://github.com/elgatito/script.elementum.burst/issues) |
-| The TV app for Samsung and LG | [elementum-tv](https://github.com/ElementumOrg/elementum-tv/issues) |
+| The TV app for Samsung and LG, or the Android app | [elementum-tv](https://github.com/ElementumOrg/elementum-tv/issues) |
 | The Context add-on | [context.elementum](https://github.com/elgatito/context.elementum/issues) |
 | The Docker image | [elementum-docker](https://github.com/ElementumOrg/elementum-docker/issues) |
 | The SyncMyCookie browser extension | [sync-my-cookie](https://github.com/ElementumOrg/sync-my-cookie/issues) |
@@ -47,13 +47,13 @@ Then copy this and fill it in:
 - Kodi (or "without Kodi"):
 - Device and system (e.g. NVIDIA Shield, Android 11):
 - How Elementum runs (Kodi add-on, server, Docker):
-- TV app and TV model, if you use it:
+- TV app and TV model, or Android app and phone, if you use them:
 - Last version that worked, if you know it:
 
 **Log** (link or attached file)
 ```
 
-The version of Elementum is in _Elementum → Status_ in Kodi, and in _Settings → About_ in the Web UI and the TV app.
+The version of Elementum is in _Elementum → Status_ in Kodi, and in _Settings → About_ in the Web UI and the apps.
 A screenshot or a screen recording also helps when something looks wrong.
 
 > [!WARNING]

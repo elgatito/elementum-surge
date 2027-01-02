@@ -10,7 +10,7 @@ Since 0.1.122 it is the default everywhere, also in Kodi. Change it in _Elementu
 ## Settings
 
 - In Kodi, open Elementum's main menu and choose **Built-in search settings**.
-- In the [Web UI]({{% relref "/integrations/web-ui.md" %}}) and the [TV app]({{% relref "/integrations/tv-app.md" %}}), open _Settings → Built-in search settings_.
+- In the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the [TV app]({{% relref "/integrations/tv-app.md" %}}) and the [Android app]({{% relref "/integrations/android-app.md" %}}), open _Settings → Built-in search settings_.
 
 They are the same settings. In Kodi every line shows its current state under it:
 
@@ -19,7 +19,7 @@ They are the same settings. In Kodi every line shows its current state under it:
 | **Public providers** | Switch public trackers on and off. Burst's defaults are on: 1337x, BT4G, Knaben, The Pirate Bay, Torrentio and YTS. |
 | **Private providers (need an account)** | The same for private trackers. One that is on without a login is marked _no login yet_ and is not searched. |
 | **Logins, mirrors and cookies** | Per provider: username, password, passkey, a mirror (_Domain alias_: another domain or address of the same site), whether it is used for movies, shows or both, and browser cookies with the browser's User-Agent. |
-| **General**, **Filtering**, **Resolution**, **Release type**, **Languages**, **Keywords**, **For Developers** | Burst's own settings, with Burst's defaults: results per provider and their order, size range, which resolutions and release types are kept, language priority, keyword filters, and parser debugging. |
+| **General**, **Filtering**, **Resolution**, **Release type**, **Languages**, **Keywords**, **For Developers** | Burst's own settings, with Burst's defaults: results per provider and their order (_Maximum magnets per provider_, since 0.1.126, is for sites that give magnets directly, and is only here), size range, which resolutions and release types are kept, language priority, keyword filters, and parser debugging. |
 | **Cookie sync** | Browser cookies through a GitHub Gist, both ways. See [Cookie sync]({{% relref "cookie-sync.md" %}}). |
 | **Import settings from the Burst add-on** | Takes over Burst's settings (shown when Burst is installed). |
 
@@ -28,6 +28,11 @@ They are the same settings. In Kodi every line shows its current state under it:
 On the first search, or when you open the settings, Elementum offers to import the settings of the Burst add-on:
 enabled providers, logins, mirrors, filters and cookie sync. It asks once. You can import again any time from the menu:
 what Burst has replaces the same settings, everything else you set in Elementum stays.
+
+Since 0.1.126 it works in both directions, with two buttons in _Elementum → Configure → Providers_ (in the Web UI only while a Kodi is connected):
+
+- **Import settings from the Burst add-on** does the same as the menu.
+- **Export settings to the Burst add-on** replaces Burst's enabled providers, logins, mirrors and filters with those of the built-in search. Burst's cookie sync stays as it is.
 
 Burst keeps its own settings, and keeps working when _Search torrents with_ uses provider add-ons.
 

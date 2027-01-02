@@ -9,7 +9,7 @@ When you play a movie or an episode, Elementum searches torrent sites (trackers,
 There are two ways it can search, and both use the same providers:
 
 - **The built-in search**, the default since Elementum 0.1.122. Elementum searches the providers itself, with no Kodi and no other add-on.
-  It works in every [way to run Elementum]({{% relref "/getting-started/ways-to-run.md" %}}), including on a server, in the [Web UI]({{% relref "/integrations/web-ui.md" %}}) and for the TV app.
+  It works in every [way to run Elementum]({{% relref "/getting-started/ways-to-run.md" %}}), including on a server, in the [Web UI]({{% relref "/integrations/web-ui.md" %}}) and for the TV and Android apps.
   See [Built-in search]({{% relref "builtin.md" %}}).
 - **The Burst add-on** (`script.elementum.burst`), a Kodi add-on that searches for Elementum when Kodi asks it.
   Choose providers in _Add-ons → Program add-ons → Elementum Burst → Configure_; all its settings are in [Configuration → Burst]({{% relref "/configuration/burst.md" %}}).

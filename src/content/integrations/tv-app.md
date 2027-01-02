@@ -6,7 +6,7 @@ weight = 2
 
 The Elementum TV app is a front-end you control with the TV remote. Browse movies and shows, search, pick a stream and play it on the TV.
 It does not run Elementum itself: it talks to an Elementum on your network through the [JSON API]({{% relref "json-api.md" %}}).
-The app is a separate project, [ElementumOrg/elementum-tv](https://github.com/ElementumOrg/elementum-tv), with [screenshots](https://github.com/ElementumOrg/elementum-tv#readme) on its page.
+The app is a separate project, [ElementumOrg/elementum-tv](https://github.com/ElementumOrg/elementum-tv), with [screenshots](https://github.com/ElementumOrg/elementum-tv#readme) on its page. It is also where the [Android app]({{% relref "android-app.md" %}}) for phones and tablets comes from.
 
 ## Ways to use it
 
@@ -14,8 +14,9 @@ The app is a separate project, [ElementumOrg/elementum-tv](https://github.com/El
 |---|---|
 | Samsung TV | [Install the `.wgt`](#samsung) |
 | LG TV | [Install the `.ipk`](#lg), experimental |
-| Computer, tablet or phone | Nothing to install: the same app is Elementum's [Web UI]({{% relref "web-ui.md" %}}) |
-| Android TV and other devices with Kodi | Use [Elementum in Kodi]({{% relref "/getting-started/installation.md" %}}), there is no separate app |
+| Android phone or tablet | [Android app]({{% relref "android-app.md" %}}) |
+| Computer, iPhone or iPad | Nothing to install: the same app is Elementum's [Web UI]({{% relref "web-ui.md" %}}) |
+| Android TV and other devices with Kodi | Use [Elementum in Kodi]({{% relref "/getting-started/installation.md" %}}): the Android app is not made for TVs |
 
 > [!WARNING]
 > **LG (webOS) support is experimental.** Nobody has tested it on a real LG TV yet. If you try it, please
@@ -23,7 +24,7 @@ The app is a separate project, [ElementumOrg/elementum-tv](https://github.com/El
 
 ## Requirements
 
-- **Elementum 0.1.124 or newer** for the app 0.6.0, on port `65220` by default. The app warns you about an older one, where some things don't work,
+- **Elementum 0.1.126 or newer** for the app 0.7.0, on port `65220` by default. The app warns you about an older one, where some things don't work,
   and cannot connect to versions before 0.1.120.
   Elementum can run as the Kodi add-on, on a server or in [Docker]({{% relref "servers.md" %}}), as long as the TV can reach it on the local network.
 - **Kodi is optional.** Without it, Elementum uses its [built-in search]({{% relref "/burst/builtin.md" %}}), which you set up from the TV
@@ -50,11 +51,11 @@ You need a computer in the same network as the TV, and a free Samsung account.
 1. **Turn on Developer Mode on the TV.** Open _Apps_ and type `12345` on the remote (without number keys: press _123_ and type it on the screen).
    Switch _Developer mode_ to _On_, enter the IP address of your computer as _Host PC IP_, and restart the TV.
 2. **Install [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest)** on the computer.
-3. **Get Elementum:** download `Elementum-<version>.wgt` from the [latest release](https://github.com/ElementumOrg/elementum-tv/releases/latest).
-   Or add `ElementumOrg/elementum-tv` in Apps2Samsung as your own source (_⋯ → Add a source_): it then offers updates too.
-4. **Install:** in Apps2Samsung choose the TV, then Elementum or the file you downloaded, and press _Install_.
+3. **Install:** in Apps2Samsung choose the TV, then **Elementum** from the catalog, and press _Install_.
+   A new release is in the catalog within a few hours. To have it sooner, download `Elementum-<version>.wgt` from the
+   [latest release](https://github.com/ElementumOrg/elementum-tv/releases/latest) and choose that file.
    The first time it asks you to sign in to your Samsung account, to create a certificate for your TV. The TV must be online.
-5. Start **Elementum** from the TV's apps.
+4. Start **Elementum** from the TV's apps.
 
 ### LG
 
@@ -92,14 +93,16 @@ Typing is easier in the [Web UI]({{% relref "web-ui.md" %}}): it changes the sam
 - Posters show badges (library, collection, watchlist, watched) and progress.
 - Lists, watchlist and collection of your tracker (Trakt, Simkl, MDBList, Scrob), and Trakt's charts and calendars.
 - A stream list with quality, codec, audio, size, seeds and provider.
-- A player with seek and resume, and audio and subtitle switching.
+- A player with seek and resume, and audio and subtitle switching, [separate files]({{% relref "web-ui.md#audio-and-subtitles" %}}) of the torrent included.
+- Films the TV cannot play are [converted by Elementum]({{% relref "web-ui.md#films-your-device-cannot-play" %}}) while they play, for example DTS sound.
 - [TV channels]({{% relref "web-ui.md#tv-channels" %}}) from IPTV playlists, with a TV guide. The list opens where you left it: playlist, group, sorting and the last channel.
 - Torrents: progress, speed and peers, pause, resume, remove, choice of files, checking the data, assigning to a movie or episode.
 - Elementum's own notifications and questions appear on the TV.
 - All of Elementum's settings, and those of the [built-in search]({{% relref "/burst/builtin.md" %}}) (providers, logins of private trackers, filters, cookie sync).
 - 22 languages. All but English are machine-drafted. The language you choose is used by all apps of the same Elementum.
+- A dark and a light theme (_Settings → Theme_), also for all apps. _Automatic_ is dark on a TV.
 
-Adding torrents by link or file, playing in Kodi, the torrents history and cleaning up leftover files are only in the Web UI.
+Adding torrents by link or file, playing in Kodi, the torrents history and cleaning up leftover files are only in the Web UI and the Android app.
 
 ## Remote control
 
@@ -124,8 +127,9 @@ While the on-screen player controls are hidden, the first arrow or OK press only
 
 ## Limitations
 
-- **LG is untested on real TVs.** Whether subtitles and audio switching work on LG depends on what the TV makes available to the app. DTS audio may not play.
-- **Samsung:** which video and audio codecs play depends on the TV model.
+- **LG is untested on real TVs.** Whether the subtitles inside a film that is not converted are shown depends on the TV.
+  Switching the audio track loads the film again at the same place.
+- What a TV model cannot play, Elementum converts. A weak computer can be too slow to convert the picture, see [Films your device cannot play]({{% relref "web-ui.md#films-your-device-cannot-play" %}}).
 - The app is only a remote for Elementum: searching, downloading and storing happen on the Elementum machine.
 
 ## Security
@@ -141,12 +145,17 @@ While the on-screen player controls are hidden, the first arrow or OK press only
 Install the newer release the same way as the first time. Settings are kept.
 Update Elementum and the TV app together: a new app may need a newer Elementum.
 
+On a Samsung TV, [TV-Store](https://github.com/Apps2Samsung/TV-Store), Apps2Samsung's catalog as an app on the TV, can update Elementum without a computer.
+Its setup is in [INSTALL.md](https://github.com/ElementumOrg/elementum-tv/blob/main/INSTALL.md#automatic-updates). Nobody has tried it with Elementum on a real TV yet.
+
 ## Troubleshooting
 
 - **Cannot connect:** the TV and the Elementum machine must be on the same network. Check the address and port, that a firewall does not block the port,
   and that Elementum is 0.1.120 or newer. Opening `http://<address>:65220/api/docs` in a browser on another device shows Elementum's API page (no login needed) if the API is reachable.
 - **Login rejected:** enter the same login and password as in Elementum's settings.
 - **"Elementum … is too old for this app":** [update Elementum]({{% relref "/getting-started/updating.md" %}}).
+- **A film has no sound:** update the app to 0.7.0 and Elementum to 0.1.126, which convert DTS. Check that _Convert films the Web UI cannot play_ is not off
+  (_Elementum settings → General → Playback_).
 - **No search results:** set up the [built-in search]({{% relref "/burst/builtin.md" %}}) in the app's settings, or choose it in Elementum.
 - **The app vanished from an LG TV:** the Developer Mode session expired. Turn it on again, install the app again and extend the session.
 

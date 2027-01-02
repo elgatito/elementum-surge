@@ -44,6 +44,12 @@ Optional search provider that uses your own [Jackett](https://github.com/Jackett
 Elementum for Samsung (`.wgt`) and LG (`.ipk`) TVs. It is not a Kodi add-on: get it from [GitHub Releases](https://github.com/ElementumOrg/elementum-tv/releases/latest)
 and follow [TV app → Install]({{% relref "/integrations/tv-app.md#install" %}}).
 
+## Android app {#android-app-downloads}
+
+Elementum for Android phones and tablets (`.apk`), which connects to an Elementum on your network. It is in the same [GitHub Releases](https://github.com/ElementumOrg/elementum-tv/releases/latest)
+as the TV app, see [Android app → Install]({{% relref "/integrations/android-app.md#install" %}}).
+To run Elementum in Kodi on an Android device, use the [add-on](#elementum-downloads) instead.
+
 ## LT2http {#lt2http-downloads}
 
 Optional, separate from Elementum: a LibTorrent-to-HTTP streaming engine for Kodi, see [LT2http]({{% relref "/lt2http/_index.md" %}}). Version **{{< version "service.lt2http" >}}**.

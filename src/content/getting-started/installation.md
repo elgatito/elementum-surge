@@ -44,4 +44,5 @@ Elementum is now in _Add-ons → Video add-ons_:
 - Choose where to search: _Built-in search settings_ in Elementum's main menu. Some public providers are on already; private ones need your login.
 - Go through the [settings]({{% relref "/configuration/elementum/kodi-settings.md" %}}), especially _General → Storage_ and the _Tracking_ service.
 - Open the [Web UI]({{% relref "/integrations/web-ui.md" %}}) on your computer or phone: settings and torrents are easier to manage there.
+  For an Android phone or tablet there is an [app]({{% relref "/integrations/android-app.md" %}}), for Samsung and LG TVs the [TV app]({{% relref "/integrations/tv-app.md" %}}).
 - If something doesn't work, check the [FAQ]({{% relref "/help/faq.md" %}}) or [get help]({{% relref "/help/_index.md" %}}).

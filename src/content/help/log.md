@@ -21,7 +21,7 @@ There are two logs. Elementum can upload both:
 | Log | What is in it | Send it when |
 |---|---|---|
 | **Kodi's**, _kodi.log_ | Kodi, all its add-ons, and Elementum when it runs as a Kodi add-on. | You use Elementum **in Kodi**. It is the most complete one. Always send it when Kodi crashes or freezes, or when the problem is in Burst. |
-| **Elementum's own**, _elementum.log_ | Only Elementum. | You use Elementum **without Kodi**: on a server, in Docker, with the Web UI or the TV app. |
+| **Elementum's own**, _elementum.log_ | Only Elementum. | You use Elementum **without Kodi**: on a server, in Docker, with the Web UI, the TV app or the Android app. |
 
 If Elementum runs on one machine and Kodi on another (client mode), send both.
 
@@ -37,7 +37,7 @@ Always do this. The change works at once, without a restart.
 
 - **In Kodi:** _Elementum → Configure → Advanced_, section _Logging_: set _Log level_ to _Debug_.
     ![Log level and upload buttons in Elementum's settings](/screenshots/log7.png)
-- **In the [Web UI]({{% relref "/integrations/web-ui.md" %}}) or the [TV app]({{% relref "/integrations/tv-app.md" %}}):** _Settings → Elementum settings → Advanced_, the same setting.
+- **In the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the [TV app]({{% relref "/integrations/tv-app.md" %}}) or the [Android app]({{% relref "/integrations/android-app.md" %}}):** _Settings → Elementum settings → Advanced_, the same setting.
 - **In a [settings file]({{% relref "/configuration/elementum/command-line.md#settings-file" %}}):** `"log_level": 3`.
 
 ### In Kodi
@@ -78,7 +78,7 @@ Do what caused the problem, and note the time. Then get the log **right away**:
 
 ### Upload it from the Web UI
 
-The easiest way, on any computer or phone in your network, with or without Kodi (since 0.1.124):
+The easiest way, on any computer or phone in your network, with or without Kodi (since 0.1.124). The [Android app]({{% relref "/integrations/android-app.md" %}}) has the same buttons:
 
 1. Open `http://<elementum address>:65220/web/` (see [how to find the address]({{% relref "/integrations/web-ui.md#open-it" %}})) and choose _Settings_.
 2. Under _Support_, next to _Upload the log_, press _Elementum_ or _Kodi_. _Kodi_ is there only when a Kodi is connected.

@@ -13,14 +13,15 @@ Running inside Kodi is one way to use it, not the only one.
 | **Server for Kodi** (client mode) | You start the binary on another machine, Kodi's add-on only talks to it. | Kodi's add-on settings, read over the network. | A weak Kodi box, or a platform without an Elementum binary (Xbox, iOS, tvOS). |
 | **Standalone** | You start the binary with `-configPath`. No Kodi and no parent process needed. | A [settings file]({{% relref "/configuration/elementum/command-line.md#settings-file" %}}) (JSON or YAML). | A NAS or a server, used in the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the TV app and [other apps]({{% relref "/integrations/_index.md" %}}). |
 | **Docker** | The [elementum-docker](https://github.com/ElementumOrg/elementum-docker) image, in any of the modes above. | As the mode it runs in. | A server, or Windows and macOS hosts. See [Docker and servers]({{% relref "/integrations/servers.md" %}}). |
-| **Server for other apps** | Any of the above. | As the mode it runs in. | The [TV app]({{% relref "/integrations/tv-app.md" %}}) (Samsung and LG), scripts and your own tools, through the [JSON API]({{% relref "/integrations/json-api.md" %}}). |
+| **Server for other apps** | Any of the above. | As the mode it runs in. | The [TV app]({{% relref "/integrations/tv-app.md" %}}) (Samsung and LG), the [Android app]({{% relref "/integrations/android-app.md" %}}), scripts and your own tools, through the [JSON API]({{% relref "/integrations/json-api.md" %}}), and [AI assistants]({{% relref "/integrations/mcp.md" %}}). |
 
 Everything is served on one port (`65220` by default, `-localPort`): the [JSON API]({{% relref "/integrations/json-api.md" %}}) under `/api`,
-the routes the Kodi add-on uses, the [Web UI]({{% relref "/integrations/web-ui.md" %}}) under `/web/`, and the files being streamed.
+the routes the Kodi add-on uses, the [Web UI]({{% relref "/integrations/web-ui.md" %}}) under `/web/`,
+the [MCP server]({{% relref "/integrations/mcp.md" %}}) under `/mcp`, and the files being streamed.
 
 ## What needs Kodi
 
-Most of Elementum works without Kodi, in the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the TV app or another client:
+Most of Elementum works without Kodi, in the [Web UI]({{% relref "/integrations/web-ui.md" %}}), the TV app, the Android app or another client:
 
 - browsing and searching movies and shows, people, genres and lists;
 - **torrent search**, with the [built-in search]({{% relref "/burst/builtin.md" %}}) (Elementum 0.1.120 and later);

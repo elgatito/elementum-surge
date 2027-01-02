@@ -10,7 +10,8 @@ description = "Elementum, the torrent streaming application for Kodi, servers an
 
 Elementum finds movies and TV shows on torrent sites with its own [built-in search](burst/builtin/) or the [Burst](burst/) add-on,
 starts playing while the torrent downloads, keeps a virtual library in Kodi and syncs your watch history with Trakt, Simkl, MDBList or Scrob.
-It runs as a Kodi add-on, or on its own on a server or in Docker. Use it in Kodi, in a browser with its [Web UI](integrations/web-ui/), on Samsung and LG TVs with the [TV app](integrations/tv-app/), or from your own app through its [JSON API](integrations/json-api/).
+It runs as a Kodi add-on, or on its own on a server or in Docker. Use it in Kodi, in a browser with its [Web UI](integrations/web-ui/), on [Android phones and tablets](integrations/android-app/), on Samsung and LG TVs with the [TV app](integrations/tv-app/), or from your own app through its [JSON API](integrations/json-api/).
+An [AI assistant](integrations/mcp/) can use it for you too.
 Latest releases: Elementum **{{< version "plugin.video.elementum" >}}** · Burst **{{< version "script.elementum.burst" >}}** · Context **{{< version "context.elementum" >}}**.
 
 {{< cards >}}
@@ -29,8 +30,11 @@ Browse, play, manage torrents and settings in a browser.
 {{% card title="TV app" icon="tv" href="integrations/tv-app/" %}}
 Install Elementum on a Samsung or LG TV.
 {{% /card %}}
+{{% card title="Android app" icon="mobile-screen" href="integrations/android-app/" %}}
+Install Elementum on a phone or a tablet.
+{{% /card %}}
 {{% card title="Use from outside" icon="plug" href="integrations/" %}}
-Docker and servers, the JSON API and Jellyfin.
+Docker and servers, the JSON API, AI assistants and Jellyfin.
 {{% /card %}}
 {{% card title="Context" icon="list" href="context/" %}}
 Play any movie or episode in Kodi with Elementum.
